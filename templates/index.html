@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Student Information System</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background: #f4f6f9;
+
+            color: #333;
+
+        }
+
+
+        .container {
+
+            width: 95%;
+
+            max-width: 1200px;
+
+            margin: 30px auto;
+
+        }
+
+
+        h1 {
+
+            text-align: center;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .card {
+
+            background: white;
+
+            padding: 25px;
+
+            margin-bottom: 25px;
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 2px 10px
+                rgba(0, 0, 0, 0.08);
+
+        }
+
+
+        h2 {
+
+            margin-top: 0;
+
+        }
+
+
+        form {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 15px;
+
+        }
+
+
+        input {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 6px;
+
+            font-size: 15px;
+
+        }
+
+
+        button {
+
+            padding: 10px 15px;
+
+            border: none;
+
+            border-radius: 6px;
+
+            color: white;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+        }
+
+
+        .add-button {
+
+            background: #007bff;
+
+            grid-column: span 2;
+
+        }
+
+
+        .add-button:hover {
+
+            background: #0056b3;
+
+        }
+
+
+        .search-box {
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .search-box input {
+
+            width: 100%;
+
+        }
+
+
+        .refresh-button {
+
+            background: #6c757d;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .refresh-button:hover {
+
+            background: #545b62;
+
+        }
+
+
+        .edit-button {
+
+            background: #28a745;
+
+            margin-right: 5px;
+
+        }
+
+
+        .edit-button:hover {
+
+            background: #218838;
+
+        }
+
+
+        .delete-button {
+
+            background: #dc3545;
+
+        }
+
+
+        .delete-button:hover {
+
+            background: #c82333;
+
+        }
+
+
+        .message {
+
+            margin-top: 15px;
+
+            font-weight: bold;
+
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            margin-top: 10px;
+
+        }
+
+
+        th,
+        td {
+
+            padding: 12px;
+
+            border: 1px solid #ddd;
+
+            text-align: left;
+
+        }
+
+
+        th {
+
+            background: #007bff;
+
+            color: white;
+
+        }
+
+
+        tr:nth-child(even) {
+
+            background: #f8f9fa;
+
+        }
+
+
+        .no-data {
+
+            text-align: center;
+
+            padding: 20px;
+
+        }
+
+
+        @media (max-width: 800px) {
+
+            form {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .add-button {
+
+                grid-column: span 1;
+
+            }
+
+
+            table {
+
+                display: block;
+
+                overflow-x: auto;
+
+                white-space: nowrap;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <h1>
+        Student Information System
+    </h1>
+
+
+    <!-- =====================================
+         ADD STUDENT
+    ====================================== -->
+
+    <div class="card">
+
+        <h2>
+            Add Student
+        </h2>
+
+
+        <form id="studentForm">
+
+
+            <input
+                type="text"
+                id="student_id"
+                placeholder="Student ID"
+                required
+            >
+
+
+            <input
+                type="text"
+                id="first_name"
+                placeholder="First Name"
+                required
+            >
+
+
+            <input
+                type="text"
+                id="last_name"
+                placeholder="Last Name"
+                required
+            >
+
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Email"
+                required
+            >
+
+
+            <input
+                type="text"
+                id="course"
+                placeholder="Course"
+                required
+            >
+
+
+            <button
+                type="submit"
+                class="add-button"
+            >
+                Add Student
+            </button>
+
+
+        </form>
+
+
+        <div
+            id="message"
+            class="message"
+        ></div>
+
+    </div>
+
+
+
+    <!-- =====================================
+         STUDENT LIST
+    ====================================== -->
+
+    <div class="card">
+
+
+        <h2>
+            Student List
+        </h2>
+
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by Student ID, name, email, or course..."
+                onkeyup="searchStudents()"
+            >
+
+        </div>
+
+
+        <button
+            class="refresh-button"
+            onclick="loadStudents()"
+        >
+            Refresh Students
+        </button>
+
+
+        <table>
+
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Student ID</th>
+
+                    <th>First Name</th>
+
+                    <th>Last Name</th>
+
+                    <th>Email</th>
+
+                    <th>Course</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody
+                id="studentTableBody"
+            >
+
+            </tbody>
+
+
+        </table>
+
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+// ==========================================
+// STORE STUDENTS
+// ==========================================
+
+let students = [];
+
+
+
+// ==========================================
+// LOAD STUDENTS
+// ==========================================
+
+async function loadStudents() {
+
+
+    try {
+
+
+        const response = await fetch(
+            "/api/students"
+        );
+
+
+        const data =
+            await response.json();
+
+
+        students = data.students;
+
+
+        displayStudents(students);
+
+
+    } catch (error) {
+
+
+        console.error(
+            "Error loading students:",
+            error
+        );
+
+
+    }
+
+}
+
+
+
+// ==========================================
+// DISPLAY STUDENTS
+// ==========================================
+
+function displayStudents(studentList) {
+
+
+    const tableBody =
+        document.getElementById(
+            "studentTableBody"
+        );
+
+
+    tableBody.innerHTML = "";
+
+
+    if (studentList.length === 0) {
+
+
+        tableBody.innerHTML = `
+
+            <tr>
+
+                <td
+                    colspan="7"
+                    class="no-data"
+                >
+                    No students found.
+                </td>
+
+            </tr>
+
+        `;
+
+
+        return;
+
+    }
+
+
+    studentList.forEach(
+        student => {
+
+
+        const row =
+            document.createElement("tr");
+
+
+        row.innerHTML = `
+
+            <td>
+                ${student.id}
+            </td>
+
+            <td>
+                ${student.student_id}
+            </td>
+
+            <td>
+                ${student.first_name}
+            </td>
+
+            <td>
+                ${student.last_name}
+            </td>
+
+            <td>
+                ${student.email}
+            </td>
+
+            <td>
+                ${student.course}
+            </td>
+
+            <td>
+
+                <button
+                    class="edit-button"
+                    onclick="editStudent(${student.id})"
+                >
+                    Edit
+                </button>
+
+
+                <button
+                    class="delete-button"
+                    onclick="deleteStudent(${student.id})"
+                >
+                    Delete
+                </button>
+
+            </td>
+
+        `;
+
+
+        tableBody.appendChild(row);
+
+
+    });
+
+}
+
+
+
+// ==========================================
+// SEARCH STUDENTS
+// ==========================================
+
+function searchStudents() {
+
+
+    const search =
+        document
+            .getElementById("searchInput")
+            .value
+            .toLowerCase()
+            .trim();
+
+
+    const filteredStudents =
+        students.filter(student => {
+
+
+            return (
+
+                String(student.student_id)
+                    .toLowerCase()
+                    .includes(search)
+
+                ||
+
+                String(student.first_name)
+                    .toLowerCase()
+                    .includes(search)
+
+                ||
+
+                String(student.last_name)
+                    .toLowerCase()
+                    .includes(search)
+
+                ||
+
+                String(student.email)
+                    .toLowerCase()
+                    .includes(search)
+
+                ||
+
+                String(student.course)
+                    .toLowerCase()
+                    .includes(search)
+
+            );
+
+        });
+
+
+    displayStudents(
+        filteredStudents
+    );
+
+}
+
+
+
+// ==========================================
+// ADD STUDENT
+// ==========================================
+
+document
+    .getElementById("studentForm")
+    .addEventListener(
+        "submit",
+        async function(event) {
+
+
+        event.preventDefault();
+
+
+        const student = {
+
+
+            student_id:
+                document
+                    .getElementById(
+                        "student_id"
+                    )
+                    .value,
+
+
+            first_name:
+                document
+                    .getElementById(
+                        "first_name"
+                    )
+                    .value,
+
+
+            last_name:
+                document
+                    .getElementById(
+                        "last_name"
+                    )
+                    .value,
+
+
+            email:
+                document
+                    .getElementById(
+                        "email"
+                    )
+                    .value,
+
+
+            course:
+                document
+                    .getElementById(
+                        "course"
+                    )
+                    .value
+
+        };
+
+
+        try {
+
+
+            const response =
+                await fetch(
+                    "/api/students",
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json"
+
+                        },
+
+                        body:
+                            JSON.stringify(
+                                student
+                            )
+
+                    }
+                );
+
+
+            const data =
+                await response.json();
+
+
+            if (response.ok) {
+
+
+                document
+                    .getElementById(
+                        "message"
+                    )
+                    .textContent =
+                        "Student added successfully!";
+
+
+                document
+                    .getElementById(
+                        "studentForm"
+                    )
+                    .reset();
+
+
+                await loadStudents();
+
+
+            } else {
+
+
+                document
+                    .getElementById(
+                        "message"
+                    )
+                    .textContent =
+                        "Error adding student.";
+
+
+                console.error(data);
+
+            }
+
+
+        } catch (error) {
+
+
+            document
+                .getElementById(
+                    "message"
+                )
+                .textContent =
+                    "Connection error.";
+
+
+            console.error(error);
+
+        }
+
+
+    });
+
+
+
+// ==========================================
+// EDIT STUDENT
+// ==========================================
+
+async function editStudent(id) {
+
+
+    const student =
+        students.find(
+            student =>
+                student.id === id
+        );
+
+
+    if (!student) {
+
+        return;
+
+    }
+
+
+    const studentId =
+        prompt(
+            "Student ID:",
+            student.student_id
+        );
+
+
+    if (studentId === null) {
+
+        return;
+
+    }
+
+
+    const firstName =
+        prompt(
+            "First Name:",
+            student.first_name
+        );
+
+
+    if (firstName === null) {
+
+        return;
+
+    }
+
+
+    const lastName =
+        prompt(
+            "Last Name:",
+            student.last_name
+        );
+
+
+    if (lastName === null) {
+
+        return;
+
+    }
+
+
+    const email =
+        prompt(
+            "Email:",
+            student.email
+        );
+
+
+    if (email === null) {
+
+        return;
+
+    }
+
+
+    const course =
+        prompt(
+            "Course:",
+            student.course
+        );
+
+
+    if (course === null) {
+
+        return;
+
+    }
+
+
+    const updatedStudent = {
+
+
+        student_id:
+            studentId,
+
+
+        first_name:
+            firstName,
+
+
+        last_name:
+            lastName,
+
+
+        email:
+            email,
+
+
+        course:
+            course
+
+    };
+
+
+    try {
+
+
+        const response =
+            await fetch(
+                `/api/students/${id}`,
+                {
+
+                    method: "PUT",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify(
+                            updatedStudent
+                        )
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (response.ok) {
+
+
+            alert(
+                "Student updated successfully!"
+            );
+
+
+            await loadStudents();
+
+
+        } else {
+
+
+            alert(
+                "Error updating student."
+            );
+
+
+            console.error(data);
+
+        }
+
+
+    } catch (error) {
+
+
+        console.error(error);
+
+
+        alert(
+            "Connection error."
+        );
+
+    }
+
+}
+
+
+
+// ==========================================
+// DELETE STUDENT
+// ==========================================
+
+async function deleteStudent(id) {
+
+
+    const student =
+        students.find(
+            student =>
+                student.id === id
+        );
+
+
+    if (!student) {
+
+        return;
+
+    }
+
+
+    const confirmed =
+        confirm(
+
+            `Are you sure you want to delete ${student.first_name} ${student.last_name}?`
+
+        );
+
+
+    if (!confirmed) {
+
+        return;
+
+    }
+
+
+    try {
+
+
+        const response =
+            await fetch(
+                `/api/students/${id}`,
+                {
+
+                    method: "DELETE"
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (response.ok) {
+
+
+            alert(
+                "Student deleted successfully!"
+            );
+
+
+            await loadStudents();
+
+
+        } else {
+
+
+            alert(
+                "Error deleting student."
+            );
+
+
+            console.error(data);
+
+        }
+
+
+    } catch (error) {
+
+
+        console.error(error);
+
+
+        alert(
+            "Connection error."
+        );
+
+    }
+
+}
+
+
+
+// ==========================================
+// LOAD STUDENTS WHEN PAGE OPENS
+// ==========================================
+
+loadStudents();
+
+
+</script>
+
+
+</body>
+
+</html>
